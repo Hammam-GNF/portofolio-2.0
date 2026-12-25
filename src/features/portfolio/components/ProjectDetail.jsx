@@ -20,16 +20,45 @@ const ProjectDetails = () => {
   const navigate = useNavigate();
   const {
     project,
+    isLoading,
+    error,
     setIsImageLoaded,
     handleGithubClick,
   } = useProjectDetail(id);
 
-  if (!project) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-[#030014] flex items-center justify-center">
         <div className="text-center space-y-6 animate-fadeIn">
           <div className="w-16 h-16 md:w-24 md:h-24 mx-auto border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
-          <h2 className="text-xl md:text-3xl font-bold text-white">Loading Project...</h2>
+
+          <h2 className="text-xl md:text-3xl font-bold text-white">
+            Loading Project...
+          </h2>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !project) {
+    return (
+      <div className="min-h-screen bg-[#030014] flex items-center justify-center px-6">
+        <div className="text-center space-y-5">
+          <h2 className="text-2xl md:text-3xl font-bold text-white">
+            {error || "Project not found."}
+          </h2>
+
+          <p className="text-gray-400">
+            The requested project could not be displayed.
+          </p>
+
+          <button
+            onClick={() => navigate("/#Portofolio-")}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Portfolio
+          </button>
         </div>
       </div>
     );

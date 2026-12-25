@@ -5,16 +5,54 @@ import { TECH_ICONS } from "@/constants";
 
 const useProjectDetail = (id) => {
   const [project, setProject] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
 
   useEffect(() => {
+    let isActive = true;
+
     window.scrollTo(0, 0);
 
-    const selectedProject = projectService.getById(id);
+    setProject(null);
+    setError(null);
+    setIsLoading(true);
+    setIsImageLoaded(false);
 
-    if (selectedProject) {
-      setProject(selectedProject);
-    }
+    const fetchProject = async () => {
+      try {
+        let selectedProject = projectService.getById(id);
+
+        if (!selectedProject) {
+          await projectService.getAll();
+          selectedProject = projectService.getById(id);
+        }
+
+        if (!isActive) return;
+
+        if (!selectedProject) {
+          setError("Project not found.");
+          return;
+        }
+
+        setProject(selectedProject);
+      } catch (err) {
+        if (!isActive) return;
+
+        console.error("Failed to load project:", err);
+        setError("Failed to load project. Please try again.");
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    fetchProject();
+
+    return () => {
+      isActive = false;
+    };
   }, [id]);
 
   const handleGithubClick = useCallback((githubLink) => {
@@ -37,6 +75,8 @@ const useProjectDetail = (id) => {
 
   return {
     project,
+    isLoading,
+    error,
     isImageLoaded,
     setIsImageLoaded,
     handleGithubClick,

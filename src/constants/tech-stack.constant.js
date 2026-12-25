@@ -1,21 +1,5 @@
 export const TECH_STACKS = [
     {
-        icon: "html.svg",
-        language: "HTML",
-    },
-    {
-        icon: "css.svg",
-        language: "CSS",
-    },
-    {
-        icon: "javascript.svg",
-        language: "JavaScript",
-    },
-    {
-        icon: "tailwind.svg",
-        language: "Tailwind CSS",
-    },
-    {
         icon: "laravel.svg",
         language: "Laravel",
     },
@@ -28,36 +12,52 @@ export const TECH_STACKS = [
         language: "MySQL",
     },
     {
-        icon: "git.svg",
-        language: "Git",
+        icon: "javascript.svg",
+        language: "JavaScript",
     },
     {
-        icon: "rest-api-svgrepo-com.svg",
-        language: "REST API",
+        icon: "html.svg",
+        language: "HTML",
     },
     {
-        icon: "postman-icon.svg",
-        language: "Postman",
+        icon: "css.svg",
+        language: "CSS",
+    },
+    {
+        icon: "tailwind.svg",
+        language: "Tailwind CSS",
     },
     {
         icon: "reactjs.svg",
-        language: "ReactJS",
+        language: "React",
+    },
+    {
+        icon: "git.svg",
+        language: "Git",
     },
     {
         icon: "vite.svg",
         language: "Vite",
     },
     {
+        icon: "postman-icon.svg",
+        language: "Postman",
+    },
+    {
+        icon: "rest-api-svgrepo-com.svg",
+        language: "REST API",
+    },
+    {
         icon: "bootstrap.svg",
         language: "Bootstrap",
     },
     {
-        icon: "firebase.svg",
-        language: "Firebase",
-    },
-    {
         icon: "MUI.svg",
         language: "Material UI",
+    },
+    {
+        icon: "firebase.svg",
+        language: "Firebase",
     },
     {
         icon: "vercel.svg",
