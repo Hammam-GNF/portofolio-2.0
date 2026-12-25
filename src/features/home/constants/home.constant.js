@@ -1,34 +1,29 @@
 import {
     Github,
     Linkedin,
-    Instagram
+    Instagram,
 } from "lucide-react";
 
-
 export const HOME_TYPING_CONFIG = {
-    typingSpeed: 100,
-    erasingSpeed: 50,
+    typingSpeed: 80,
+    erasingSpeed: 40,
     pauseDuration: 2000,
 };
 
-
 export const HOME_WORDS = [
+    "Laravel & PHP Developer",
     "Backend-Oriented Developer",
-    "Laravel & REST API Specialist",
-    "Tech Enthusiast",
+    "Business Application Developer",
 ];
-
 
 export const HOME_TECH_STACK = [
     "Laravel",
     "PHP",
     "MySQL",
+    "Livewire",
     "REST API",
-    "Javascript",
-    "Tailwind",
     "Git",
 ];
-
 
 export const HOME_SOCIAL_LINKS = [
     {

@@ -3,6 +3,7 @@ import { storageService } from "@/services";
 import { STORAGE_KEYS } from "@/constants";
 
 const CACHE_KEY = STORAGE_KEYS.PROJECTS;
+const FEATURED_PROJECT_ID = 5;
 
 class ProjectService {
   async getAll() {
@@ -15,9 +16,16 @@ class ProjectService {
       throw error;
     }
 
-    storageService.set(CACHE_KEY, data);
+    const projects = [...(data || [])].sort((a, b) => {
+      if (a.id === FEATURED_PROJECT_ID) return -1;
+      if (b.id === FEATURED_PROJECT_ID) return 1;
 
-    return data;
+      return a.id - b.id;
+    });
+
+    storageService.set(CACHE_KEY, projects);
+
+    return projects;
   }
 
   async refresh() {
