@@ -11,9 +11,9 @@ export const HOME_TYPING_CONFIG = {
 };
 
 export const HOME_WORDS = [
-    "Laravel & PHP Developer",
-    "Backend-Oriented Developer",
-    "Business Application Developer",
+    "Backend Architecture",
+    "Business Applications",
+    "Transactional Systems",
 ];
 
 export const HOME_TECH_STACK = [
@@ -27,14 +27,17 @@ export const HOME_TECH_STACK = [
 
 export const HOME_SOCIAL_LINKS = [
     {
+        name: "GitHub",
         icon: Github,
         link: "https://github.com/Hammam-GNF",
     },
     {
+        name: "LinkedIn",
         icon: Linkedin,
         link: "https://www.linkedin.com/in/hammamghinanurfauzi/",
     },
     {
+        name: "Instagram",
         icon: Instagram,
         link: "https://www.instagram.com/hageenef",
     },

@@ -53,7 +53,7 @@ const ProjectDetails = () => {
           </p>
 
           <button
-            onClick={() => navigate("/#Portofolio-")}
+            onClick={() => navigate("/#Portofolio")}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -79,7 +79,7 @@ const ProjectDetails = () => {
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-16">
           <div className="flex items-center space-x-2 md:space-x-4 mb-8 md:mb-12 animate-fadeIn">
             <button
-              onClick={() => navigate(-1)}
+              onClick={() => navigate("/#Portofolio")}
               className="group inline-flex items-center space-x-1.5 md:space-x-2 px-3 md:px-5 py-2 md:py-2.5 bg-white/5 backdrop-blur-xl rounded-xl text-white/90 hover:bg-white/10 transition-all duration-300 border border-white/10 hover:border-white/20 text-sm md:text-base"
             >
               <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 group-hover:-translate-x-1 transition-transform" />
@@ -114,7 +114,7 @@ const ProjectDetails = () => {
 
               <div className="flex flex-wrap gap-3 md:gap-4">
                 {/* Action buttons */}
-                {project.Link ? (
+                {project.Link?.trim() && (
                   <a
                     href={project.Link}
                     target="_blank"
@@ -123,19 +123,15 @@ const ProjectDetails = () => {
                   >
                     <div className="absolute inset-0 translate-y-[100%] bg-gradient-to-r from-blue-600/10 to-purple-600/10 transition-transform duration-300 group-hover:translate-y-[0%]" />
 
-                    <ExternalLink className="relative w-4 h-4 md:w-5 md:h-5 group-hover:rotate-12 transition-transform" />
+                    <ExternalLink
+                      aria-hidden="true"
+                      className="relative w-4 h-4 md:w-5 md:h-5 group-hover:rotate-12 transition-transform"
+                    />
 
                     <span className="relative font-medium">
                       Live Demo
                     </span>
                   </a>
-                ) : (
-                  <div className="inline-flex items-center space-x-2 px-4 md:px-8 py-2.5 md:py-4 rounded-xl border border-gray-700 bg-gray-900/20 text-gray-500 cursor-not-allowed text-sm md:text-base">
-                    <ExternalLink className="w-4 h-4 md:w-5 md:h-5" />
-                    <span className="font-medium">
-                      Demo Not Available
-                    </span>
-                  </div>
                 )}
 
                 <a
